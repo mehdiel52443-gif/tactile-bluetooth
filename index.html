@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Transformez votre téléphone Android en clavier et souris Bluetooth pour votre ordinateur avec Tactile.">
+  <title>Tactile — votre téléphone devient clavier et souris</title>
+  <style>
+    :root{--ink:#101827;--ink-2:#182438;--ink-3:#24354a;--paper:#f6f7f2;--muted:#a7b4c5;--lime:#c7f36b;--lime-dark:#a6d84e;--line:rgba(255,255,255,.12);--serif:Georgia,"Times New Roman",serif;--sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--ink);color:#f4f5f1;font-family:var(--sans);line-height:1.55}
+    a{color:inherit}
+    .shell{width:min(1160px,calc(100% - 48px));margin:auto}
+    header{height:84px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:750;letter-spacing:-.03em;font-size:20px}
+    .brand-mark{width:34px;height:34px;border-radius:11px;background:var(--lime);display:grid;place-items:center;color:var(--ink);font-size:18px}
+    nav{display:flex;align-items:center;gap:32px;color:#c1cbd7;font-size:13px}
+    nav a{text-decoration:none;transition:color .2s}nav a:hover{color:var(--lime)}
+    .nav-download{padding:10px 16px;border:1px solid rgba(199,243,107,.55);border-radius:999px;color:var(--lime)}
+    .hero{display:grid;grid-template-columns:1.04fr .96fr;gap:66px;align-items:center;padding:80px 0 92px;min-height:620px}
+    .eyebrow{display:flex;align-items:center;gap:10px;color:var(--lime);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:25px;height:1px;background:var(--lime)}
+    h1{font-family:var(--serif);font-weight:400;font-size:clamp(48px,6.1vw,78px);line-height:.99;letter-spacing:-.055em;margin:23px 0 22px;max-width:640px}
+    h1 em{font-weight:400;color:var(--lime)}
+    .hero-copy{max-width:510px;font-size:17px;color:#bac5d2;line-height:1.7;margin:0 0 28px}
+    .actions{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:700;font-size:14px;padding:15px 21px;border-radius:999px;transition:transform .2s,background .2s}
+    .button:hover{transform:translateY(-2px)}
+    .button-primary{background:var(--lime);color:var(--ink)}.button-primary:hover{background:#d6fa8c}
+    .button-secondary{color:#e1e6ed;border:1px solid var(--line);padding-inline:18px}
+    .download-meta{font-size:11px;color:#8493a7;margin:12px 0 0 4px}
+    .proof-row{display:flex;gap:21px;flex-wrap:wrap;margin-top:34px;color:#abb8c7;font-size:12px}
+    .proof-row span{display:flex;align-items:center;gap:7px}.proof-row b{color:var(--lime);font-size:15px}
+    .visual{min-height:440px;display:grid;place-items:center;position:relative}
+    .halo{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(199,243,107,.13),rgba(199,243,107,0) 68%);filter:blur(5px)}
+    .phone{position:relative;width:280px;padding:12px;border:1px solid #526176;border-radius:36px;background:linear-gradient(145deg,#25344a,#111a29);box-shadow:0 34px 90px rgba(0,0,0,.5),inset 0 1px rgba(255,255,255,.17);transform:rotate(4deg)}
+    .phone-inner{min-height:485px;border-radius:26px;background:#111b2b;padding:22px 15px 17px;overflow:hidden}
+    .speaker{width:54px;height:5px;border-radius:9px;background:#425168;margin:0 auto 22px}
+    .phone-top{display:flex;align-items:center;justify-content:space-between;font-size:10px;color:#9baabd;letter-spacing:.08em}
+    .phone-top strong{color:var(--lime);font-size:11px;letter-spacing:.14em}
+    .phone h2{font-family:var(--serif);font-size:25px;line-height:1.05;font-weight:400;letter-spacing:-.04em;margin:20px 0 15px}
+    .device-card{border:1px solid #2a3b51;background:#19263a;border-radius:14px;padding:12px}
+    .device-title{font-size:8px;color:var(--lime);letter-spacing:.13em;font-weight:700}
+    .device-state{font-size:13px;font-weight:650;margin-top:6px}
+    .device-sub{font-size:9px;color:#9daabd;margin-top:3px}
+    .phone-cta{background:var(--lime);color:var(--ink);font-weight:750;font-size:9px;text-align:center;border-radius:9px;padding:10px;margin-top:11px}
+    .phone-tabs{display:flex;gap:6px;margin:13px 0 9px}
+    .phone-tabs span{flex:1;text-align:center;font-size:9px;padding:7px 0;border-radius:8px;background:#25364b;color:#bbc8d6}.phone-tabs span:first-child{background:var(--lime);color:var(--ink);font-weight:700}
+    .trackpad{height:105px;border-radius:12px;background:#19263a;border:1px solid #33455c;display:grid;place-items:center;color:#9baabd;font-size:8px;letter-spacing:.12em}
+    .phone-clicks{display:flex;gap:6px;margin-top:7px}.phone-clicks span{flex:1;text-align:center;border-radius:7px;background:#26364c;padding:7px 2px;font-size:8px}
+    .mini-keys{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin-top:14px}
+    .mini-keys i{font-style:normal;text-align:center;color:#eef2f8;background:#26364c;border-radius:3px;padding:4px 0;font-size:7px}
+    .float-note{position:absolute;background:#1c2a3e;border:1px solid #3a4b60;border-radius:14px;padding:11px 14px;box-shadow:0 16px 40px rgba(0,0,0,.25);font-size:11px;color:#d7e0e9}
+    .float-note b{color:var(--lime);margin-right:6px}.note-one{top:55px;right:-4px}.note-two{bottom:44px;left:0}
+    .section-light{background:var(--paper);color:var(--ink);padding:90px 0}
+    .section-kicker{font-size:11px;color:#61872a;font-weight:750;letter-spacing:.16em;text-transform:uppercase}
+    .section-light h2,.section-dark h2{font-family:var(--serif);font-weight:400;letter-spacing:-.045em;line-height:1.04;font-size:clamp(37px,4.7vw,56px);margin:14px 0 15px}
+    .section-intro{color:#687383;max-width:520px;margin:0;font-size:15px}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:42px}
+    .step{padding:25px 24px 27px;border:1px solid #dce1d7;border-radius:17px;min-height:185px;background:rgba(255,255,255,.42)}
+    .step-num{font-family:var(--serif);font-size:30px;color:#71953e}
+    .step h3{font-size:16px;margin:12px 0 7px;letter-spacing:-.02em}.step p{font-size:13px;color:#687383;margin:0;max-width:270px}
+    .section-dark{padding:88px 0}
+    .details-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:start}
+    .details-grid .section-intro{color:#acb9c8}
+    .compat-list{display:grid;gap:11px;margin-top:26px}
+    .compat-item{display:flex;gap:13px;align-items:center;color:#d6dfe9;font-size:13px}
+    .check{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(199,243,107,.14);color:var(--lime);font-size:13px;flex:none}
+    .faq{border-top:1px solid var(--line)}.faq-item{border-bottom:1px solid var(--line);padding:18px 0}
+    .faq summary{cursor:pointer;list-style:none;font-weight:650;font-size:14px;display:flex;justify-content:space-between;gap:16px}.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:"+";color:var(--lime);font-size:18px;font-weight:400}.faq details[open] summary:after{content:"−"}
+    .faq p{margin:11px 0 0;color:#aab7c6;font-size:13px;max-width:520px}
+    .final-cta{padding:31px;border:1px solid rgba(199,243,107,.27);border-radius:20px;background:linear-gradient(135deg,rgba(199,243,107,.09),rgba(199,243,107,.015));display:flex;align-items:center;justify-content:space-between;gap:25px;margin-top:64px}
+    .final-cta h3{font-family:var(--serif);font-weight:400;font-size:29px;letter-spacing:-.035em;margin:0 0 5px}.final-cta p{margin:0;color:#a9b6c4;font-size:12px}
+    footer{border-top:1px solid var(--line);padding:23px 0;color:#8794a5;font-size:11px}.footer-row{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;gap:22px;padding:62px 0 54px}.hero-copy{max-width:620px}.visual{min-height:500px}.note-one{right:8%}.note-two{left:8%}.details-grid{grid-template-columns:1fr;gap:45px}}
+    @media(max-width:620px){.shell{width:min(100% - 34px,500px)}header{height:70px}nav{gap:14px}nav a:not(.nav-download){display:none}.nav-download{font-size:11px;padding:8px 12px}.brand{font-size:18px}.hero{padding:48px 0 30px;min-height:auto}.hero-copy{font-size:15px}.actions{align-items:stretch}.button{width:100%}.download-meta{text-align:center;margin-left:0}.proof-row{gap:12px 17px;margin-top:23px}.visual{min-height:450px;margin:0 -4px}.halo{width:340px;height:340px}.phone{transform:scale(.91) rotate(3deg)}.note-one{top:26px;right:0}.note-two{bottom:12px;left:0}.section-light,.section-dark{padding:64px 0}.steps{grid-template-columns:1fr;margin-top:30px}.step{min-height:0}.details-grid{gap:34px}.final-cta{padding:23px;align-items:stretch;flex-direction:column;margin-top:42px}.final-cta .button{width:auto}.footer-row{flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <a class="brand" href="#accueil" aria-label="Tactile, accueil"><span class="brand-mark">↗</span><span>Tactile</span></a>
+      <nav aria-label="Navigation principale">
+        <a href="#fonctionnement">Comment ça marche</a>
+        <a href="#compatibilite">Compatibilité</a>
+        <a class="nav-download" href="ClavierBluetooth.apk" download>Télécharger l’APK ↗</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="accueil">
+        <div>
+          <div class="eyebrow">Le clavier de poche</div>
+          <h1>Un seul écran.<br><em>Tous vos gestes.</em></h1>
+          <p class="hero-copy">Votre téléphone Android devient un clavier et une souris Bluetooth. Connectez-le à votre ordinateur, puis tapez et déplacez le pointeur depuis un seul endroit.</p>
+          <div class="actions">
+            <a class="button button-primary" href="ClavierBluetooth.apk" download><span>↓</span> Télécharger l’application</a>
+            <a class="button button-secondary" href="#fonctionnement">Voir comment ça marche</a>
+          </div>
+          <p class="download-meta">APK Android · Android 9 ou plus récent · Connexion Bluetooth directe</p>
+          <div class="proof-row"><span><b>✳</b> Clavier AZERTY</span><span><b>✳</b> Pavé tactile intégré</span><span><b>✳</b> Sans Wi-Fi</span></div>
+        </div>
+        <div class="visual" aria-label="Aperçu de l’application Tactile">
+          <div class="halo"></div>
+          <div class="float-note note-one"><b>●</b> Bluetooth prêt</div>
+          <div class="phone">
+            <div class="phone-inner">
+              <div class="speaker"></div>
+              <div class="phone-top"><strong>TACTILE</strong><span>9:41　● ●</span></div>
+              <h2>Clavier et souris<br>sans fil</h2>
+              <div class="device-card"><div class="device-title">CONNEXION</div><div class="device-state">Prêt à être associé</div><div class="device-sub">Choisissez « Tactile » sur votre ordinateur.</div><div class="phone-cta">Rendre détectable 2 min</div></div>
+              <div class="phone-tabs"><span>⌨ Clavier</span><span>◎ Souris</span></div>
+              <div class="trackpad">ZONE DE DÉPLACEMENT</div>
+              <div class="phone-clicks"><span>Clic gauche</span><span>Clic droit</span></div>
+              <div class="mini-keys"><i>A</i><i>Z</i><i>E</i><i>R</i><i>T</i><i>Y</i><i>U</i><i>I</i><i>O</i><i>P</i><i>Q</i><i>S</i><i>D</i><i>F</i><i>G</i><i>H</i><i>J</i><i>K</i><i>L</i><i>M</i></div>
+            </div>
+          </div>
+          <div class="float-note note-two"><b>⌁</b> Le téléphone, tout simplement.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <section class="section-light" id="fonctionnement">
+    <div class="shell">
+      <div class="section-kicker">Simple à mettre en route</div>
+      <h2>Trois étapes.<br>Et c’est parti.</h2>
+      <p class="section-intro">Pas de compte, pas de câble, pas de réseau à configurer. L’association se fait depuis les réglages Bluetooth de votre ordinateur.</p>
+      <div class="steps">
+        <article class="step"><div class="step-num">01</div><h3>Installez Tactile</h3><p>Téléchargez l’APK sur votre téléphone Android, puis ouvrez-le pour l’installer.</p></article>
+        <article class="step"><div class="step-num">02</div><h3>Associez l’ordinateur</h3><p>Dans l’application, démarrez la connexion et autorisez la visibilité Bluetooth pendant deux minutes.</p></article>
+        <article class="step"><div class="step-num">03</div><h3>Tapez et naviguez</h3><p>Choisissez le clavier ou la souris. Le téléphone envoie les commandes directement par Bluetooth.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-dark" id="compatibilite">
+    <div class="shell details-grid">
+      <div>
+        <div class="section-kicker">À vérifier avant de commencer</div>
+        <h2>La bonne connexion,<br>sans détour.</h2>
+        <p class="section-intro">Tactile utilise le profil Bluetooth HID intégré à Android. La disponibilité dépend aussi du modèle et du fabricant du téléphone.</p>
+        <div class="compat-list">
+          <div class="compat-item"><span class="check">✓</span><span>Téléphone Android 9 ou plus récent</span></div>
+          <div class="compat-item"><span class="check">✓</span><span>Bluetooth HID Device pris en charge par le téléphone</span></div>
+          <div class="compat-item"><span class="check">✓</span><span>Ordinateur ou tablette avec Bluetooth</span></div>
+          <div class="compat-item"><span class="check">✓</span><span>Aucun réseau Wi-Fi requis après installation</span></div>
+        </div>
+      </div>
+      <div class="faq" aria-label="Questions fréquentes">
+        <details class="faq-item" open><summary>Comment installer l’APK ?</summary><p>Téléchargez le fichier sur Android, ouvrez-le depuis les téléchargements et suivez les étapes du système. Android peut demander l’autorisation d’installation depuis votre navigateur. Comme l’application n’est pas enregistrée sur Google Play, certaines régions peuvent aussi exiger le parcours avancé ou ADB. <a href="https://developer.android.com/developer-verification" target="_blank" rel="noreferrer">Voir les règles Android</a>.</p></details>
+        <details class="faq-item"><summary>Le clavier affiche des lettres différentes ?</summary><p>L’ordinateur applique sa propre disposition de clavier. Réglez-le sur AZERTY si vous souhaitez que les touches affichées correspondent aux caractères saisis.</p></details>
+        <details class="faq-item"><summary>Pourquoi mon téléphone n’apparaît-il pas ?</summary><p>Gardez Tactile ouverte, vérifiez que Bluetooth est activé et que le modèle prend en charge Bluetooth HID Device. Autorisez également la visibilité lorsqu’Android le demande.</p></details>
+        <details class="faq-item"><summary>Est-ce que ça marche sans Internet ?</summary><p>Oui. Après le téléchargement et l’installation, le clavier et la souris utilisent uniquement la liaison Bluetooth entre les deux appareils.</p></details>
+      </div>
+    </div>
+    <div class="shell">
+      <div class="final-cta"><div><h3>Prêt à passer au sans-fil ?</h3><p>Installez Tactile et gardez votre clavier dans la poche.</p></div><a class="button button-primary" href="ClavierBluetooth.apk" download>Télécharger l’APK <span>↗</span></a></div>
+    </div>
+  </section>
+
+  <footer><div class="shell footer-row"><span>© 2026 Tactile · Clavier et souris Bluetooth</span><span>Android 9+ · Bluetooth HID Device</span></div></footer>
+</body>
+</html>
+
