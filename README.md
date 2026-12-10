@@ -15,9 +15,10 @@ La page et l’APK doivent rester dans le même dossier pour que le bouton de t�
 
 1. Sur Android, téléchargez puis ouvrez `ClavierBluetooth.apk`.
 2. Autorisez l’installation si Android le demande.
-3. Ouvrez Tactile et touchez **Jumeler depuis ce téléphone**. Android ouvre les réglages Bluetooth du téléphone; mettez l’ordinateur en mode jumelage, sélectionnez-le sur le téléphone et revenez dans Tactile.
-4. Sélectionnez l’ordinateur dans **Appareil cible**, puis touchez **Connecter**. Tactile lance la connexion clavier/souris Bluetooth.
-5. Gardez l’application ouverte pendant l’utilisation. Choisissez **Clavier**, **Pavé** ou **Clavier + pavé**.
+3. Si l’ancienne version de Tactile est installée, désinstallez-la avant d’installer cette compilation; sa clé de débogage a changé.
+4. Ouvrez Tactile et touchez **Jumeler depuis ce téléphone**. Android ouvre les réglages Bluetooth du téléphone; mettez l’ordinateur en mode jumelage, sélectionnez-le sur le téléphone et revenez dans Tactile.
+5. Sélectionnez l’ordinateur dans **Appareil cible**, puis touchez **Connecter**. Tactile lance la connexion clavier/souris Bluetooth.
+6. Gardez l’application ouverte pendant l’utilisation. Choisissez **Clavier**, **Pavé** ou **Clavier + pavé**.
 
 Dans le mode clavier, touchez le champ **Clavier intégré du téléphone**, saisissez votre texte avec le clavier habituel d’Android, puis touchez **Envoyer le texte à l’ordinateur**. Cette saisie utilise la disposition AZERTY français sur l’ordinateur.
 
